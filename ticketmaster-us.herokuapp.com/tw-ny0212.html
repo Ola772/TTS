@@ -13,6 +13,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ========== HOME ========== */
   #homePage {
     min-height: 100vh;
     background: #000;
@@ -91,6 +92,7 @@
   .nav-item.active { color: #026cdf; }
   .nav-item span { display: block; font-size: 20px; margin-bottom: 2px; }
 
+  /* ========== EVENT DETAIL ========== */
   #mainPage { display: none; min-height: 100vh; background: #f5f5f5; padding-bottom: 100px; }
 
   .header {
@@ -323,6 +325,7 @@
   }
   .floating-bar button:first-child { color: #026cdf; }
 
+  /* ========== TRANSFER SHEET ========== */
   #overlay {
     position: fixed;
     inset: 0;
@@ -425,6 +428,7 @@
   }
   .transfer-to-btn.active { opacity: 1; }
 
+  /* ========== OTHER PAGES ========== */
   #transferPage, #successPage, #ticketViewPage {
     display: none;
     min-height: 100vh;
@@ -756,20 +760,20 @@
     eventName: "OLIVIA RODRIGO: THE UNRAVELED TOUR",
     eventDate: "SAT • DEC 12, 2026 • 7:00 PM",
     eventVenue: "Oakland Arena — Oakland, CA",
-    orderNumber: "Order #10-53689/IL6",
+    orderNumber: "Order #10-53721/IL6",
 
-    // Image
+    // Image (change this URL if you want a different picture)
     imageUrl: "https://s1.ticketm.net/dam/a/4e1/ca96dd03-8def-46ae-b6d3-9441e992c4e1_RETINA_PORTRAIT_3_2.jpg",
 
-    // Map
-   mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=-122.215%2C37.744%2C-122.191%2C37.757&layer=mapnik&marker=37.7503%2C-122.2031",
-directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Oakland+Arena,+7000+Coliseum+Way,+Oakland,+CA",
+    // Map - Oakland Arena
+    mapEmbed: "https://www.openstreetmap.org/export/embed.html?bbox=-122.215%2C37.744%2C-122.191%2C37.757&layer=mapnik&marker=37.7503%2C-122.2031",
+    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Oakland+Arena,+7000+Coliseum+Way,+Oakland,+CA",
+
     // Your tickets - EDIT THESE
     tickets: [
-       { id:"1", section: "115", row: "D", seat: "-", type: "5" },
-      { id: "2", section: "115", row: "D", seat: "-", type: "6" },
-      { id: "3", section: "115", row: "D", seat: "-", type: "7" },
-
+      { id: "1", section: "FLOOR", row: "GA", seat: "-", type: "Official Platinum" },
+      { id: "2", section: "FLOOR", row: "GA", seat: "-", type: "Official Platinum" },
+      { id: "3", section: "FLOOR", row: "GA", seat: "-", type: "Official Platinum" }
     ]
   };
 
@@ -777,7 +781,7 @@ directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Oakland+Arena
   //               DO NOT EDIT BELOW THIS LINE
   // ======================================================
 
-  // Always start with the original tickets (no localStorage)
+  // Always start with original tickets (resets on refresh)
   let tickets = JSON.parse(JSON.stringify(CONFIG.tickets));
   let selected = [];
 
@@ -881,6 +885,7 @@ directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Oakland+Arena
     });
   }
 
+  // Transfer
   document.getElementById("transferBtn").onclick = () => {
     selected = [];
     document.querySelectorAll(".seat-card").forEach(c => c.classList.remove("selected"));
@@ -938,10 +943,8 @@ directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Oakland+Arena
     if (!name) return alert("Please enter the recipient's name");
     if (!email || !email.includes("@")) return alert("Please enter a valid email");
 
-    // Remove the transferred tickets (only for this session)
     tickets = tickets.filter(t => !selected.includes(t.id));
-
-    // NO localStorage → tickets will come back after refresh
+    // No localStorage → tickets come back on refresh
 
     document.getElementById("transferPage").style.display = "none";
     document.getElementById("successPage").style.display = "block";
